@@ -1,3 +1,12 @@
+// (C) Copyright 2024- ECMWF.
+// (C) Copyright 2024- NVIDIA.
+//
+// This software is licensed under the terms of the Apache Licence Version 2.0
+// which can be obtained at http://www.apache.org/licenses/LICENSE-2.0.
+// In applying this licence, ECMWF does not waive the privileges and immunities
+// granted to it by virtue of its status as an intergovernmental organisation
+// nor does it submit to any jurisdiction.
+
 #include "hicfft.h"
 
 #include <algorithm>
@@ -249,6 +258,7 @@ void run_group_graph(typename Type::real *data_real,
       hipGraphNode_t my_node;
       HIC_CHECK(
           hipGraphAddChildGraphNode(&my_node, new_graph, nullptr, 0, my_graph));
+      HIC_CHECK(hipGraphDestroy(my_graph));
     }
     hipGraphExec_t instance;
     HIC_CHECK(hipGraphInstantiate(&instance, new_graph, NULL, NULL, 0));
